@@ -1,5 +1,9 @@
 # dsh-bi-canvas
 
+[![npm version](https://img.shields.io/npm/v/dsh-bi-canvas?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-bi-canvas)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-bi-canvas?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-bi-canvas?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的本地多表聚合与零外网单文件交互 HTML 看板插件：支持多表关联汇总、生成离线可筛选/排序/下钻的交互看板并内嵌数据口径溯源，发给同事双击浏览器即可查看。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-bi-canvas'
 > 加载 `./data/orders.csv` 和 `./data/channels.csv`，按渠道和月份汇总 GMV 与订单数，生成一个零外网依赖的单文件交互 HTML 看板，并校验文件体积和内联完整性。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-bi-canvas`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -74,7 +83,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-bi-canvas'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 

@@ -8,8 +8,8 @@ export const inject = ['tools']
 export * from '../core/engine.js'
 
 export async function apply(ctx: Context): Promise<void> {
-  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
-  if (fiber?.signal?.aborted || fiber?.uid === null) return
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; uid?: number | null; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) return
 
   const engine = new BiCanvasEngine()
   const host = ctx as unknown as {

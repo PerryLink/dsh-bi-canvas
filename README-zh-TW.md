@@ -4,7 +4,7 @@
 
 **面向 DSH 0.4.x 的本地多表聚合查詢與零 CDN 單檔互動式 BI 看板外掛**
 
-DSH 0.4.x · v0.1.2 · Plugin Local-Only · 零配置
+DSH 0.4.x · v0.1.3 · Plugin Local-Only · 零配置
 
 [简体中文](README.md) · [English](README-en.md) · **繁體中文** · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

@@ -4,7 +4,7 @@
 
 **DSH 0.4.x 向けのローカル複数テーブル集計・ゼロ CDN 単一ファイル対話型 BI ダッシュボードプラグイン**
 
-DSH 0.4.x · v0.1.2 · Plugin Local-Only · ゼロ設定
+DSH 0.4.x · v0.1.3 · Plugin Local-Only · ゼロ設定
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · **日本語** · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

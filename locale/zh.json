@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "本地多表聚合与 HTML 看板",
+    "description": "面向 DSH 的本地多表聚合引擎与零外网 CDN 单文件交互 HTML 看板导出器，内嵌数据口径溯源。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}

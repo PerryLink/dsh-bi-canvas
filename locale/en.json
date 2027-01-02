@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Local BI Canvas",
+    "description": "Local multi-table join/aggregation engine and zero-CDN single-file interactive HTML dashboard exporter with query provenance for DSH.",
+    "detail": "docs/MARKET-en.md"
+  }
+}

@@ -1,95 +1,54 @@
+<div align="center">
+
 # dsh-bi-canvas
 
-[简体中文](README.md) | English
+**Local multi-table aggregation and zero-CDN single-file interactive BI dashboards for DSH 0.4.x**
 
-> Self-contained local BI dashboard builder with deterministic aggregation, zero-CDN HTML rendering, and bundle validation (`perrylink-bi-canvas`).
+DSH 0.4.x · v0.1.2 · Plugin Local-Only · Zero-Config
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: 100% local CSV/JSON ingestion and self-contained HTML output; zero external CDN dependencies
-- **License**: Apache-2.0
-<!-- /automd:compat -->
+[简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-## Overview
+</div>
 
-`dsh-bi-canvas` lets DeepSeek Harness turn local CSV or JSON tables into clean, interactive, single-file HTML dashboards that open reliably offline. Every KPI and chart series is computed deterministically in code—never hallucinated by an LLM—and validated before delivery.
+`dsh-bi-canvas` (Cordis ID: `perrylink-bi-canvas`) brings deterministic local BI reporting to DSH 0.4.x. It loads multiple local CSV/JSON tables, runs reproducible filtering, grouping, aggregations, and basic joins, renders a self-contained zero-CDN interactive HTML dashboard (with KPI cards, filters, sortable tables, inline SVG charts, and collapsible query provenance), and audits the output bundle for size and offline safety.
 
-## Quick Start
+## Key Features
 
-Install the plugin in DeepSeek Harness:
+- **Multi-Table Local Profiling**: Loads multiple local CSV/JSON tables and profiles column types and row counts.
+- **Deterministic Aggregations & Joins**: Runs `where` filters, `groupBy` clauses, `sum/avg/count/min/max` aggregations, and basic joins locally.
+- **Zero-CDN Interactive HTML Dashboards**: Outputs a single offline HTML file featuring KPI cards, interactive filters, sortable tables, inline SVG charts, and collapsible query provenance.
+- **Built-In Bundle Auditing**: Validates output bundle size (default `< 5 MB`), zero external URLs or CDN references, and inline script integrity.
+
+## Tools Overview
+
+| Tool | Risk Level | Description |
+| --- | --- | --- |
+| `bi_load_tables` | R0 Local Read-Only | Loads multiple local CSV/JSON tables and profiles column types and row counts |
+| `bi_aggregate_query` | R0 Local Read-Only | Runs deterministic filtering (`where`), grouping (`groupBy`), aggregations (sum/avg/count/min/max), and basic joins |
+| `bi_render_dashboard` | R1 Local Write | Renders a zero-CDN single-file interactive HTML dashboard with KPI cards, filters, sortable tables, inline SVG charts, and query provenance |
+| `bi_validate_bundle` | R0 Local Read-Only | Audits generated HTML bundle size (default `< 5 MB`), zero external URLs/CDN, and inline script integrity |
+
+## Quick Install
+
+Requirements: DSH `>=0.4.0-rc.1 <0.5.0-0`, Node.js `^24.22.3 || >=26.13.1`.
 
 ```bash
-dsh plugin add dsh-bi-canvas
+dsh plugin --profile <name> add dsh-bi-canvas
 ```
-
-Or configure it in `cordis.patch.yml`:
-
-```yaml
-plugins:
-  perrylink-bi-canvas:
-    outputDir: ./dashboards
-    offlineOnly: true
-```
-
-**First prompt to try**:
-
-> Load `sales_q1.csv`, aggregate monthly revenue and margin by region, render a self-contained offline HTML dashboard, and validate that the bundle has zero external CDN links.
-
-## Core Capabilities
-
-- **Multi-Table Ingestion**: Loads CSV/JSON datasets, infers column types, and reports null/schema stats (`bi_load_tables`).
-- **Deterministic Aggregation Engine**: Runs group-by, sum, avg, count, percentile, and ratio queries in TypeScript (`bi_aggregate_query`).
-- **Offline-First HTML Dashboard**: Renders KPI cards, inline SVG charts, and filterable tables into a single portable HTML file (`bi_render_dashboard`).
-- **Bundle Integrity Validator**: Verifies zero broken tags, zero external CDN URLs, and exact KPI parity against source aggregates (`bi_validate_bundle`).
-
-## How It Works
-
-1. Load source tables with `bi_load_tables`.
-2. Compute exact chart series and KPIs via `bi_aggregate_query`.
-3. Render the single-file dashboard via `bi_render_dashboard` and audit it with `bi_validate_bundle`.
-
-## Tools
-
-| Tool | Purpose | Side Effects |
-| --- | --- | --- |
-| `bi_load_tables` | Load CSV/JSON datasets and inspect inferred schema and row statistics | Caches table in session |
-| `bi_aggregate_query` | Execute deterministic group-by, filter, sort, and metric aggregations | Read-only |
-| `bi_render_dashboard` | Render a self-contained single-file HTML dashboard with inline charts | Writes HTML file |
-| `bi_validate_bundle` | Audit generated HTML for offline compliance, CSP hygiene, and data parity | Read-only |
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `outputDir` | `string` | `./dashboards` | Output directory for generated HTML dashboards |
-| `offlineOnly` | `boolean` | `true` | Enforce zero external script/stylesheet links |
+This plugin is zero-config and works out of the box. No configuration keys, API tokens, or remote endpoints are required.
 
-## Security & Privacy Boundaries
+## Security & Data Boundaries
 
-- **Zero External CDNs**: Generated HTML bundles work in air-gapped environments and never phone home.
-- **XSS-Safe Rendering**: Escapes all user data values before embedding into HTML/SVG templates.
+- **Execution Isolation**: `Plugin Local-Only` — zero external network calls, zero CDN assets, and strict HTML escaping; all inputs and generated dashboards remain strictly local.
+- **End-to-End Data Boundary**: `Egress: Unknown (Host-Managed)` — model inference and host context egress are governed by the DSH host runtime.
+- **Scale Guidance**: For multi-million-row source tables, pre-aggregate them via `dsh-sqlbox` before rendering dashboards with this plugin.
 
-## Compatibility
+## Documentation & License
 
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Why compute aggregates in `bi_aggregate_query` instead of letting the LLM summarize the CSV?**
-Code-computed aggregations guarantee exact totals, percentages, and chart coordinates with zero arithmetic drift.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs seamlessly with `dsh-sqlbox`, `dsh-ecom-recon`, `dsh-bill-audit`, and `dsh-artifact-bus`.
-
-## Development & License
-
-```bash
-pnpm install
-pnpm run check
-```
-
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+- Market Listing (ZH): [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- Market Listing (EN): [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: [LICENSE](LICENSE)
